@@ -6,7 +6,7 @@ ORBIT LAB is an educational astronomy and physics project built with Python. It 
 
 ## 🚀 Project Preview
 
-![ORBIT LAB Solar System](assets/solar_system.png)
+![ORBIT LAB Solar System](assets/Solar_system.png)
 
 ### Solar System Animation
 
