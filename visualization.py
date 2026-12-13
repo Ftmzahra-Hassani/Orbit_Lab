@@ -2,8 +2,9 @@
 
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
 
-from matplotlib.animation import FuncAnimation
+from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.widgets import Button, Slider
 
 from planets import AU
@@ -155,6 +156,19 @@ def animate_solar_system(trajectories, planets):
         blit=False,
         repeat=True
     )
+        # Save animation as GIF
+    assets_folder = Path("assets")
+    assets_folder.mkdir(exist_ok=True)
+
+    animation.save(
+    str(assets_folder / "orbit_simulation.gif"),
+    writer="pillow",
+    fps=10,
+    dpi=60,
+    savefig_kwargs={"facecolor": "#101522"}
+)
+
+    print("GIF successfully saved!")
 
     # Playback speed slider
     slider_ax = fig.add_axes(
